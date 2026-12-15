@@ -1,0 +1,72 @@
+name: Release RbxDeck
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Restore Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Type-check and build frontend
+        run: npm run build
+
+      - name: Run Rust clippy & unit tests
+        run: |
+          cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+          cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Build and publish signed Windows NSIS release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: v__VERSION__
+          releaseName: "RbxDeck v__VERSION__"
+          releaseBody: |
+            ### What's New in RbxDeck v__VERSION__
+            - **Multi-Account Launcher**: Launch multiple saved Roblox accounts into the same public server or a saved private server with staggered anti-captcha delays and automatic window tiling.
+            - **Hardware-Agnostic AFK Optimizer**: Real-time Windows Job Object hard CPU caps, auto-adaptive hybrid/uniform core affinity pinning, EcoQoS efficiency mode, Core Audio per-PID muting, RAM trim, and NVIDIA DRS FPS capping.
+            - **Active Sessions & Auto-Clicker**: Live frame previews, per-window power tiers (`Active` / `AFK` / `Ultra`), round-robin single-spot auto-clicker, and Auto-Rejoin Watchdog.
+            - **Customizable Shortcuts & Monochrome UI**: Live-re-registerable global Windows hotkeys, Dark & Light monochrome theme, top status bar with circular RAM/Clients/CPU/GPU rings, and split `Tile ▾` layout menu.
+
+            ### How to Download & Install
+
+            1. Under **Assets** below, download **`RbxDeck___VERSION___x64-setup.exe`** (Windows 10 / 11 x64 installer).
+               *You can ignore `latest.json`, `.sig`, and `Source code` — those are only used by RbxDeck's built-in updater and developers.*
+            2. Double-click **`RbxDeck___VERSION___x64-setup.exe`** to install RbxDeck.
+            3. If Windows Defender SmartScreen shows *"Windows protected your PC"* on first install/launch, click **More info** → **Run anyway**.
+
+            ### Automatic Updates
+            Future updates are Ed25519-signed and detected automatically on launch (**Update Now** / **Later** / **Skip**, or check manually in **Settings → Updates**).
+          releaseDraft: false
+          prerelease: false
+          args: --ci

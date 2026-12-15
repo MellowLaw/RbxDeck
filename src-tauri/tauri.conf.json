@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "RbxDeck",
+  "version": "0.1.0",
+  "identifier": "com.mellowlaw.rbxdeck",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      { "label": "main", "title": "RbxDeck", "width": 1120, "height": 740, "minWidth": 640, "minHeight": 500 }
+    ],
+    "security": {
+      "capabilities": ["default"],
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://thumbnails.roblox.com https://tr.rbxcdn.com data:; connect-src ipc: http://ipc.localhost; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'",
+      "devCsp": "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://thumbnails.roblox.com https://tr.rbxcdn.com data:; connect-src ipc: http://ipc.localhost ws://127.0.0.1:1420; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "targets": ["nsis"],
+    "publisher": "MellowLaw",
+    "copyright": "Copyright (c) 2026 Lawrence (MellowLaw)",
+    "shortDescription": "Fast, security-first Windows multi-account Roblox AFK launcher",
+    "licenseFile": "../TERMS.txt",
+    "icon": ["icons/icon.ico"],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDhBQzlDRjNFMjgyOTI3RTQKUldUa0p5a29Qcy9KaWc1OHJmVmdWYnFFYlZIdnBtUVphUm1LOFJjQUd6d2F1cGxEOVppRUI0bUoK",
+      "endpoints": [
+        "https://github.com/MellowLaw/RbxDeck/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

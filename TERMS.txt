@@ -1,0 +1,46 @@
+RBXDECK FOR WINDOWS - TERMS OF USE, LICENSE & PRIVACY NOTICE
+Copyright (c) 2026 Lawrence (MellowLaw)
+
+PLEASE READ THESE TERMS BEFORE INSTALLING OR USING RBXDECK.
+BY CLICKING "I AGREE" OR INSTALLING RBXDECK, YOU ACCEPT THESE TERMS.
+
+1. SOFTWARE LICENSE (MIT)
+RbxDeck is open-source desktop software provided free of charge under the
+MIT License. Subject to these terms, you may install, use, copy, and
+distribute unmodified installers on your Windows devices.
+
+2. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+RBXDECK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY CLAIM, DAMAGES, ACCOUNT ACTIONS, DATA LOSS, OR OTHER LIABILITY ARISING
+FROM USING THIS SOFTWARE.
+
+3. LOCAL-ONLY PRIVACY & ZERO PASSWORD HANDLING
+- RbxDeck never prompts for, intercepts, or stores Roblox passwords.
+- Account sign-in occurs inside an isolated, ephemeral Microsoft Edge WebView2
+  window pointing directly to https://www.roblox.com/login.
+- Saved session cookies are encrypted locally at rest using Windows DPAPI
+  bound to your Windows user account inside %APPDATA%\RbxDeck and wiped from
+  memory after use.
+- RbxDeck sends zero telemetry, analytics, or third-party webhooks.
+
+4. ZERO CLIENT TAMPERING
+- RbxDeck never injects DLLs, patches binaries, or reads/writes Roblox
+  process memory.
+- Multi-instance launching, window tiling, CPU/core throttling, and audio
+  muting operate strictly through documented Windows OS APIs and NVIDIA's
+  official display driver profile API (when an NVIDIA GPU is present).
+
+5. NETWORK CONNECTIONS & SIGNED UPDATES
+RbxDeck connects externally only to:
+- Official Roblox HTTPS endpoints (*.roblox.com) for account verification,
+  game metadata, and single-use launch tickets;
+- GitHub Releases (github.com/MellowLaw/RbxDeck) to check for and download
+  Ed25519-signed RbxDeck updates (no cookies or account data are ever sent).
+
+6. WINDOWS SMARTSCREEN & UNINSTALL
+Open-source releases may trigger Windows Defender SmartScreen on first
+launch because they are not signed by a commercial Authenticode CA. You
+may uninstall RbxDeck anytime via Windows Settings -> Installed apps; remove
+%APPDATA%\RbxDeck to clear saved local app data.
