@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#0A0A0A"/>
+  <!-- Bottom deck layer -->
+  <path
+    d="M126 322 L248 390 Q256 394.5 264 390 L386 322"
+    stroke="#525252"
+    stroke-width="28"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Middle deck layer -->
+  <path
+    d="M126 258 L248 326 Q256 330.5 264 326 L386 258"
+    stroke="#A3A3A3"
+    stroke-width="28"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Top solid deck card -->
+  <path
+    d="M248 116 Q256 111.5 264 116 L392 187 Q400 191.5 392 196 L264 267 Q256 271.5 248 267 L120 196 Q112 191.5 120 187 Z"
+    fill="#FFFFFF"
+  />
+</svg>

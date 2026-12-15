@@ -1457,6 +1457,7 @@ dialog.dialog .field {
 /* ── Top Telemetry & Controls Bar ───────────────────────────────────── */
 
 .telemetry {
+  position: relative;
   height: 56px;
   flex-shrink: 0;
   padding: 0 24px 0 78px;
@@ -1466,6 +1467,19 @@ dialog.dialog .field {
   justify-content: space-between;
   gap: 16px;
   z-index: 45;
+}
+
+.brand-corner-mark {
+  position: absolute;
+  left: 19px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: block;
+  user-select: none;
+  pointer-events: none;
 }
 
 .launch-pill {

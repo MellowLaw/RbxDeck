@@ -134,6 +134,13 @@ export function TelemetryBar({
 
   return (
     <header className="telemetry" aria-label="System telemetry and controls">
+      <img
+        src="/brand/logo-mark.svg"
+        alt="RbxDeck"
+        className="brand-corner-mark"
+        width={26}
+        height={26}
+      />
       <div className="telemetry-metrics">
         <CircleStat
           ratio={ramRatio}

@@ -1,8 +1,14 @@
-# RbxDeck
+<p align="left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/wordmark-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="public/brand/wordmark-light.svg" />
+    <img alt="RbxDeck" src="public/brand/wordmark-dark.svg" width="260" />
+  </picture>
+</p>
 
 **Fast, security-first, game-first Windows multi-account Roblox AFK launcher built with Rust, Tauri 2, and React.**
 
-![Version](https://img.shields.io/badge/version-v0.1.0-080808?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.1.1-080808?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20(x64)-0078D4?style=flat-square)
 ![Tauri](https://img.shields.io/badge/Tauri-2-24C8D8?style=flat-square)
 ![Rust](https://img.shields.io/badge/Rust-Win32%20%2F%20DPAPI-DEA584?style=flat-square)
@@ -14,7 +20,7 @@
 
 ## Overview
 
-**RbxDeck** (`v0.1.0`) is a lightweight Windows 10/11 desktop launcher for running multiple Roblox accounts cleanly for AFK farming, testing, and multi-session management. Pick a saved game card to launch your selected accounts into the same public server or a saved private server, auto-tile them cleanly across any monitor resolution, throttle CPU/GPU/RAM usage in real time without touching Roblox's binaries, and keep sessions alive with an Auto-Rejoin Watchdog.
+**RbxDeck** (`v0.1.1`) is a lightweight Windows 10/11 desktop launcher for running multiple Roblox accounts cleanly for AFK farming, testing, and multi-session management. Pick a saved game card to launch your selected accounts into the same public server or a saved private server, auto-tile them cleanly across any monitor resolution, throttle CPU/GPU/RAM usage in real time without touching Roblox's binaries, and keep sessions alive with an Auto-Rejoin Watchdog.
 
 ---
 
